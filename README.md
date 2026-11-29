@@ -1,6 +1,7 @@
 # HotCorners
 
 Mouse and trackpad corner shortcuts for Android tablets. Move the pointer to a corner, pause, and run an action.
+Xiaomi HyperOS does not support hot corners yet - whereas stock Android does, now you have a solution.
 
 - Assign each corner: Recent apps, Home, Back, Notifications, Quick settings, Screenshot, Lock screen, Power menu, or an app.
 - Adjust dwell delay and corner size.
