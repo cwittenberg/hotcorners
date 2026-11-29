@@ -1,0 +1,40 @@
+plugins { id 'com.android.application' }
+
+def signingVariables = ['HOTCORNERS_KEYSTORE', 'HOTCORNERS_KEYSTORE_PASSWORD', 'HOTCORNERS_KEY_ALIAS', 'HOTCORNERS_KEY_PASSWORD']
+def signingReady = signingVariables.every { System.getenv(it) }
+
+android {
+    namespace 'app.hotcorners'
+    compileSdk 36
+    buildToolsVersion '36.0.0'
+    defaultConfig {
+        applicationId 'app.hotcorners'
+        minSdk 26
+        targetSdk 36
+        versionCode 2
+        versionName '0.2.0'
+        testInstrumentationRunner 'app.hotcorners.HotCornersInstrumentation'
+    }
+    signingConfigs {
+        if (signingReady) {
+            release {
+                storeFile file(System.getenv('HOTCORNERS_KEYSTORE'))
+                storePassword System.getenv('HOTCORNERS_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('HOTCORNERS_KEY_ALIAS')
+                keyPassword System.getenv('HOTCORNERS_KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (signingReady) { signingConfig signingConfigs.release }
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    bundle { language { enableSplit = false } }
+    lint { abortOnError true }
+}
